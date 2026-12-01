@@ -1,0 +1,129 @@
+{
+  "recordings": {
+    "stamp.wav": {
+      "title": "es-stamp.wav",
+      "creator": "eddies2000",
+      "source": "https://freesound.org/people/eddies2000/sounds/448474",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "trimmed and gain-shaped excerpt"
+    },
+    "envelope.wav": {
+      "title": "Sliding Envelope.wav",
+      "creator": "MTJohnson",
+      "source": "https://freesound.org/people/MTJohnson/sounds/444431",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "trimmed and gain-shaped excerpt"
+    },
+    "counter-bell.wav": {
+      "title": "service bell ring",
+      "creator": "AlaskaRobotics",
+      "source": "https://freesound.org/people/AlaskaRobotics/sounds/221515",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "trimmed and gain-shaped excerpt"
+    },
+    "typebar.wav": {
+      "title": "Typewriter snippet 03",
+      "creator": "cabled_mess",
+      "source": "https://freesound.org/people/cabled_mess/sounds/360601",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "trimmed and gain-shaped excerpt"
+    },
+    "coin-tray.wav": {
+      "title": "coin drop on concrete",
+      "creator": "PetervH",
+      "source": "https://freesound.org/people/PetervH/sounds/324760",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "trimmed and gain-shaped excerpt"
+    },
+    "sorting-belt.wav": {
+      "title": "Sliding Envelope.wav",
+      "creator": "MTJohnson",
+      "source": "https://freesound.org/people/MTJohnson/sounds/444431",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_with": "soundfetch / Openverse",
+      "derivative": "crossfaded paper loop"
+    }
+  },
+  "coin_count": {
+    "source_recording": "coin-tray.wav",
+    "engine": "ZzFX 1.4.0",
+    "mix": "A brief high-passed contact from PetervH's CC0 recording is mixed with three independently damped sine partials. The two strikes share the same decay envelope and use different inharmonic resonances.",
+    "coin-rim.wav": {"contact_offset_seconds": 0.211, "partials_hz": [1546, 2864, 4805]},
+    "coin-face.wav": {"contact_offset_seconds": 0.119, "partials_hz": [1865, 3352, 5241]}
+  },
+  "synthesis": {
+    "engine": "ZzFX 1.4.0",
+    "source": "https://github.com/KilledByAPixel/ZzFX",
+    "presets": {
+      "express-clasp.wav": [1.25, 0, 1450, 0.001, 0.007, 0.115, 1, 1.4, -0.53, 0, 610, 0.012, 0, 0.028, 0, 0, 0.018, 0.82, 0.004],
+      "desk-key.wav": [
+        0.66,
+        0,
+        245,
+        0.001,
+        0.009,
+        0.054,
+        1,
+        1.7,
+        -2.4,
+        0,
+        0,
+        0,
+        0,
+        0.025
+      ],
+      "score-pluck.wav": [
+        0.58,
+        0,
+        392,
+        0.003,
+        0.012,
+        0.28,
+        0,
+        1.65,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5.6
+      ],
+      "meter.wav": [
+        0.49,
+        0,
+        523.25,
+        0.001,
+        0.004,
+        0.052,
+        1,
+        1.35,
+        -0.32
+      ],
+      "lantern.wav": [
+        0.56,
+        0,
+        392,
+        0.012,
+        0.054,
+        0.51,
+        0,
+        1.1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3.1,
+        0,
+        0.055
+      ]
+    }
+  }
+}

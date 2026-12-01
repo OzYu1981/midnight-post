@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102728">
+  <link rel="icon" href="favicon.ico">
+  <title>午夜郵局｜Midnight Post</title>
+  <link rel="stylesheet" href="post.css?v=express-21">
+  <link rel="stylesheet" href="portrait.css?v=postmark-13">
+  <link rel="stylesheet" href="cabinet.css?v=web-release-27">
+  <link rel="stylesheet" href="symbol-performance.css?v=arrival-14">
+  <link rel="stylesheet" href="opening.css?v=arrival-14">
+  <link rel="preload" href="design/mail-performers.webp" as="image">
+  <link rel="preload" href="design/postal-treasures.webp" as="image">
+  <link rel="preload" href="design/midnight-post-insignia.webp" as="image">
+  <link rel="preload" href="design/sorting-circle.webp" as="image">
+  <link rel="preload" href="design/sorting-desk.webp" as="image">
+  <link rel="preload" href="design/dispatch-console.webp" as="image">
+  <link rel="preload" href="design/night-dispatch-table.webp" as="image">
+  <script defer src="postal-stage.js?v=tier-rise-25"></script>
+  <script defer src="rules.js?v=console-10"></script>
+  <script defer src="reel-audio.js?v=midnight-desk-1"></script>
+  <script defer src="win-parade.js?v=parade-23"></script>
+  <script defer src="chase-score.js?v=dispatch-score-18"></script>
+  <script defer src="express-cues.js?v=express-21"></script>
+  <script defer src="sound.js?v=web-release-27"></script>
+  <script defer src="symbol-performance.js?v=arrival-14"></script>
+  <script defer src="prize-shower.js?v=tier-rise-25"></script>
+  <script defer src="letter-chase.js?v=roller-12"></script>
+  <script defer src="player-controls.js?v=console-10"></script>
+  <script defer src="wing-particles.js?v=wing-dust-15"></script>
+  <script defer src="opening.js?v=web-release-27"></script>
+  <script defer src="route-reveal.js?v=route-seal-20"></script>
+  <script defer src="express-wild.js?v=express-21"></script>
+  <script defer src="hall-window.js?v=fountains-24"></script>
+  <script defer src="dispatch-desk.js?v=courier-19"></script>
+  <script defer src="cabinet-performance.js?v=courier-19"></script>
+  <script defer src="post.js?v=web-release-27"></script>
+</head>
+<body>
+<main>
+  <section class="machine" aria-label="午夜郵局遊戲">
+    <canvas id="cabinet-art" width="1080" height="1920" aria-hidden="true"></canvas>
+    <div class="dispatch-desk-window" aria-hidden="true"><canvas id="dispatch-desk-motion"></canvas></div>
+    <div class="hero">
+      <div class="route-window"></div>
+      <canvas id="hall-window-motion" aria-hidden="true"></canvas>
+      <div class="hero-copy"><h1 id="mode-name">
+        <img id="game-insignia" src="design/midnight-post-insignia.webp" width="1400" height="700" alt="午夜郵局 · MIDNIGHT POST">
+        <small id="route-code" lang="en" hidden></small><span id="route-name" hidden></span>
+      </h1></div>
+      <div class="bonus-prop" id="prop"></div>
+    </div>
+    <section id="way-details" aria-label="得獎組合明細" hidden><h2 id="way-title"></h2><p id="way-rule"></p><div id="way-ledger"></div></section>
+    <div class="machine-body">
+      <div class="board-wrap"><div id="board" role="img" aria-label="五軸三列分信櫃"></div><div id="flight" aria-hidden="true"></div></div>
+      <div class="ticker" role="status" aria-atomic="true"><strong id="status">郵件已就緒，請蓋章投遞</strong><small id="status-detail" hidden></small></div>
+      <div class="meters"><button id="wallet-menu" aria-haspopup="dialog" title="查看錢包"><small>郵務點數</small><strong id="balance"></strong></button><button id="bet-menu" aria-haspopup="dialog" title="設定投注"><small>每次投遞</small><strong id="bet">100</strong></button><button id="history-meter" aria-haspopup="dialog" title="查看投遞紀錄"><small id="win-label">本次獲得</small><strong id="win">0</strong></button></div>
+      <div id="turn-meter" hidden><span id="turn-label">剩餘免費轉數</span><span id="turn-window" aria-live="polite"></span></div>
+      <div class="controls" role="group" aria-label="投遞操作">
+        <button class="console-key" id="speed" aria-pressed="false" aria-label="極速旋轉" title="極速旋轉"></button>
+        <button class="console-key" id="minus" aria-label="降低投注" title="降低投注"></button>
+        <button class="console-key" id="spin" aria-label="投遞"><canvas id="spin-motion" width="360" height="360" aria-hidden="true"></canvas><span id="spin-label" aria-hidden="true"></span></button>
+        <button class="console-key" id="plus" aria-label="提高投注" title="提高投注"></button>
+        <button class="console-key" id="auto" aria-label="自動旋轉" aria-haspopup="dialog" title="自動旋轉"></button>
+        <button class="console-key" id="menu" aria-label="遊戲選單" aria-haspopup="dialog" title="遊戲選單"></button>
+      </div>
+    </div>
+    <button id="exit" aria-label="結束試玩" hidden>結束試玩</button>
+  </section>
+</main>
+<dialog id="opening" class="stage-modal" aria-label="午夜郵局 · 遊戲入口" data-phase="loading" closedby="none">
+  <div class="opening-hall">
+    <img id="opening-scene" src="design/sorting-circle.webp" alt="" fetchpriority="high">
+    <canvas id="hall-lights" aria-hidden="true"></canvas>
+    <div class="opening-brand"><img id="opening-logo" src="design/midnight-post-insignia.webp" alt="午夜郵局 · MIDNIGHT POST"></div>
+  </div>
+  <div class="opening-port">
+    <div id="load-indicator"><span role="status" id="load-label">郵局準備中</span><progress id="load-progress" aria-label="遊戲素材載入進度" value="0" max="1"></progress></div>
+    <button id="enter-post" hidden disabled>進入遊戲</button>
+  </div>
+</dialog>
+<dialog id="test-drawer" aria-label="演出測試"><aside id="test-panel" aria-label="試玩與演出測試">
+    <div class="panel-heading"><h2>演出測試</h2><button id="close-tests" aria-label="關閉測試面板">×</button></div>
+    <div id="previews">
+      <button data-preview="symbols"><b>一般符號中獎</b><small>兩組 A 連三軸，逐組計獎</small></button>
+      <button data-preview="bell-small"><b>鈴鐺小獎</b><small>三軸搖鈴 · 100 點投注得 48 點</small></button>
+      <button data-preview="bell-big"><b>鈴鐺大獎</b><small>五軸含 Wild · 100 點投注得 2,000 點，進 Big Win</small></button>
+      <button data-preview="wild"><b>Wild 替代中獎</b><small>第 2 軸下格換成 Wild，查看哪一組加倍</small></button>
+      <button data-preview="rush-multiplier"><b>午夜急件倍率</b><small>固定投注 100 點 · 逐組小計 160，整轉 ×5 得 800</small></button>
+      <button data-preview="one-letter"><b>單封密函落格</b><small>第 2 軸單封彈起，本轉獎金 0 點</small></button>
+      <button data-preview="two-letters"><b>兩封密函</b><small>拿回 1 倍投注，停在本轉結果</small></button>
+      <button data-preview="letters"><b>三封密函獎</b><small>先領 2 倍獎金，再選免費遊戲</small></button>
+      <button data-preview="brake"><b>末軸追信 · 兩封退注</b><small>首兩軸停出密函，第五軸落空</small></button>
+      <button data-preview="brake-hit"><b>末軸追信 · 第三封抵達</b><small>相同前四軸，第五軸補信後進入三選一</small></button>
+      <button data-preview="stack"><b>整軸 WILD</b><small>夜班特快到站，聽三聲羽鈴逐格展開 WILD</small></button>
+      <button data-preview="win"><b>200 倍大獎</b><small>同一筆獎金，從 Big Win 升至 Super Mega Win</small></button>
+      <button data-preview="receipt"><b>免費遊戲結算</b><small>查看午夜急件 6 轉的合計獎金</small></button>
+    </div>
+    <h2>免費遊戲</h2><div class="routes" id="routes"></div>
+    <div class="rail-foot"><div>原片對照　<a href="https://www.youtube.com/watch?v=rmx3rJkhhsE&t=250s" target="_blank" rel="noreferrer">符號亮獎</a>　<a href="https://www.youtube.com/watch?v=rmx3rJkhhsE&t=25s" target="_blank" rel="noreferrer">選信</a>　<a href="https://www.youtube.com/watch?v=rmx3rJkhhsE&t=173s" target="_blank" rel="noreferrer">升階</a>　<a href="https://www.youtube.com/watch?v=rmx3rJkhhsE&t=258s" target="_blank" rel="noreferrer">回執</a><br><a href="design/" target="_blank" rel="noreferrer">V0.2 動作分鏡</a>　·　測試所得另計</div></div>
+  </aside></dialog>
+<dialog id="player-menu" class="player-sheet" aria-labelledby="menu-heading">
+  <header class="sheet-head"><h2 id="menu-heading">遊戲選單</h2><button class="sheet-close" aria-label="關閉選單">×</button></header>
+  <div class="menu-grid">
+    <button id="paytable-menu"><b aria-hidden="true">▦</b>賠付表</button><button id="help"><b aria-hidden="true">?</b>遊戲規則</button>
+    <button id="history-menu"><b aria-hidden="true">◷</b>投遞紀錄</button><button id="sound" aria-pressed="true"><b aria-hidden="true">♫</b><span>聲音開</span></button>
+    <button id="settings-menu"><b aria-hidden="true">⚙</b>更多設定</button><button id="details-button" hidden aria-controls="way-details" aria-expanded="false"><b aria-hidden="true">≡</b>本轉明細</button>
+  </div>
+</dialog>
+<dialog id="modal" aria-label="午夜郵局"><div id="dialog-content"></div></dialog>
+</body></html>

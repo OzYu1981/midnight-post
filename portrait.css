@@ -1,0 +1,133 @@
+/* The game has a 1080 × 1920 design space. Test controls live outside it. */
+main {
+  display:flex; align-items:center; justify-content:center; gap:clamp(18px,3vw,48px);
+  width:100%; max-width:none; min-height:100dvh; margin:0; padding:0;
+}
+.machine {
+  width:min(1080px,56.25dvh,calc(100vw - 305px)); aspect-ratio:1080/1920;
+  flex:none; container-type:inline-size; display:grid;
+  grid-template-rows:6% 31% minmax(0,1fr);
+  border:0; border-radius:0; outline:1px solid #9c865f; outline-offset:-1px;
+}
+.mast { margin:0; height:auto; width:100%; max-width:none; padding:0 3cqw; background:#11292c; }
+.brand { gap:1.8cqw; font-size:3.15cqw; letter-spacing:.12em; }
+.brandmark { width:5.5cqw; height:5cqw; font-size:3.7cqw; }
+.mast-actions { gap:1.1cqw; }
+.mast button { padding:1.5cqw 1.7cqw; font-size:2.7cqw; }
+#test-menu,#close-tests { display:none; }
+.hero { height:auto; background-position:56% 50%; }
+.hero-copy { left:5cqw; bottom:4.5cqw; }
+.hero-copy small { font-size:2.2cqw; }
+.hero h1 { font-size:10.3cqw; }
+.hero p { font-size:3cqw; }
+.night-seal { width:10cqw; height:10cqw; top:3cqw; right:3cqw; font-size:2.3cqw; }
+.machine.in-bonus .bonus-prop { width:19cqw; height:19cqw; font-size:6cqw; }
+.machine-body {
+  min-height:0; padding:0 2.5cqw 2.8cqw; display:grid;
+  grid-template-rows: 7cqw minmax(0,1fr) 12.6cqw 14cqw 15cqw;
+}
+.board-head { height:auto; font-size:2.8cqw; }
+.board-head small { font-size:2.4cqw; }
+.board-wrap { min-height:0; padding:.7cqw; border-width:.65cqw; }
+#board { height:100%; gap:.6cqw; }
+.reel { min-height:0; grid-template-rows:repeat(3,minmax(0,1fr)); gap:.55cqw; }
+.reel > .cell { height:auto; min-height:0; }
+.cell .art { height:auto; width:90%; max-height:94%; }
+.rank { font-size:7.7cqw; width:74%; height:74%; }
+.tag { font-size:2.1cqw; }
+#way-details {
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:center;
+  padding:3cqw 5cqw; background:linear-gradient(110deg,#10272bfa,#173436f0);
+  color:#f4e4c0; font-size:3.2cqw;
+}
+#way-details h2 { margin:0; font-size:5.1cqw; }
+#way-details p { margin:1.3cqw 0 2.4cqw; font-size:3.1cqw; letter-spacing:.04em; }
+#way-ledger { display:grid; height:18cqw; grid-auto-rows:minmax(8.6cqw,max-content); align-content:start;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#8e967b #193033; }
+.way-line { display:flex; justify-content:space-between; align-items:center; gap:1cqw;
+  padding:0 1.7cqw; border-top:1px solid #73847477; font-size:3.45cqw; font-variant-numeric:tabular-nums; }
+.way-line[aria-current] { background:#304b46; box-shadow:inset .65cqw 0 #f5d699; color:#fff0ce; }
+.way-line.doubled b { color:#ffe094; }
+.way-line b { text-align:right; }
+.way-line.doubled[aria-current] b { transform-origin:right center; animation:double-imprint .32s ease-out; }
+.way-line.turn-factor[aria-current] { background:#dbbc80; color:#302619; }
+.way-line.turn-factor b { transform-origin:right center; animation:double-imprint .32s ease-out; }
+#board.way-payout .cell { transition:none; }
+#board.way-payout .hit { outline:.55cqw solid #f4d492; outline-offset:-.55cqw; }
+.way-number,.cell[data-way-label]::before {
+  display:inline-grid; place-items:center; box-sizing:border-box; vertical-align:.07em;
+  min-width:1.75em; height:1.40em; padding:0 .40em; border:1px solid transparent;
+  border-radius:.45em / .62em; color:#ffebba; white-space:nowrap;
+  font:700 clamp(10px,2.5cqw,24px)/1 Georgia,"Times New Roman",serif;
+  font-variant-numeric:lining-nums tabular-nums; letter-spacing:.015em; text-shadow:0 1px 1px #21130a;
+  background:linear-gradient(165deg,#345052,#193234 54%,#172426) padding-box,
+    linear-gradient(150deg,#9a6833,#ffe2a0 24%,#907044 52%,#ddb975 78%,#6b481f) border-box;
+  box-shadow:inset 0 0 0 1px #776246,0 1px 2px #150c08b8;
+}
+.cell[data-way-label]::before { content:attr(data-way-label); position:absolute; z-index:4; top:.72cqw; left:.72cqw; pointer-events:none; }
+.way-line .way-number { font-size:.89em; }
+.cell.wild-double::after { content:"×2"; inset:auto .7cqw 3.2cqw auto; z-index:2;
+  padding:0 .8cqw; border:1px solid #ffe5a4; border-radius:1cqw; color:#382511; background:#f4cd7c;
+  font:800 4.3cqw/1.2 Georgia,serif; transform-origin:right center; animation:double-imprint .32s ease-out; }
+@keyframes double-imprint { from { transform:scale(1.3); } to { transform:scale(1); } }
+.ticker { height:auto; flex-direction:column; justify-content:center; font-size:3.45cqw; gap:.5cqw; padding:0 .8cqw; }
+.ticker strong { line-height:1.2; }
+.ticker small { font-size:2.85cqw; line-height:1.25; color:#e1dfc8; }
+.award-context { line-height:1.45; margin:.6em 0; }
+.award-context strong { display:block; }
+.meters { padding:2.2cqw 0; }
+.meters small { font-size:2.7cqw; }
+.meters strong { font-size:4.9cqw; }
+.bet { gap:1cqw; }
+.bet button { width:5cqw; height:4.7cqw; font-size:3cqw; line-height:1; }
+.controls { margin:0; gap:2cqw; }
+.controls .spin { font-size:4.4cqw; padding:2.3cqw 5.5cqw!important; }
+.spin span { font-size:4cqw; }
+.controls>button:not(.spin) { padding:1.8cqw; font-size:2.8cqw; }
+#space { width:12cqw; font-size:2.2cqw; }
+
+#test-panel { width:250px; max-height:100dvh; overflow:auto; padding:15px 4px; }
+.panel-heading { display:flex; align-items:center; justify-content:space-between; }
+#test-panel h2 { margin:9px 0; font-size:22px; }
+#previews { display:grid; gap:6px; padding-bottom:16px; margin-bottom:12px; border-bottom:1px dashed #73847477; }
+#previews button {
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+  padding:9px 12px; color:#f4e4c0; background:#223b3c; border:1px solid #657468;
+  border-left:3px solid #c5a367; border-radius:4px; text-align:left;
+}
+#previews button:enabled:hover { background:#304a48; }
+#previews small { font-size:11px; color:#c1cdc0; }
+#test-panel .routes { gap:7px; }
+#test-panel .rail-foot { margin-top:12px; padding-top:9px; }
+
+/* Native modal focus and Escape handling are retained inside the game frame. */
+dialog {
+  position:fixed; inset:var(--stage-top) var(--stage-right) var(--stage-bottom) var(--stage-left);
+  margin:auto; width:calc(88 * var(--stage-unit)); max-width:none;
+  max-height:calc(163 * var(--stage-unit)); padding:calc(5 * var(--stage-unit));
+  font-size:calc(3.5 * var(--stage-unit)); overscroll-behavior:contain;
+}
+dialog::backdrop {
+  clip-path:inset(var(--stage-top) var(--stage-right) var(--stage-bottom) var(--stage-left));
+}
+dialog .dialog-title { font-size:2em; margin:.3em 0; }
+dialog .receipt-sum { font-size:2.9em; margin:.3em 0; }
+dialog .paper-kicker, dialog .route-code { font-size:.68em; }
+dialog .route { padding:.7em 1em; }
+dialog .route b { font-size:1.25em; }
+dialog .route em, dialog .route small { font-size:.82em; }
+dialog .dialog-copy, dialog li { font-size:.95em; }
+dialog .action { font-size:1em; padding:.8em 1.8em; }
+
+@media (orientation:portrait), (max-width:680px) {
+  main { gap:0; }
+  .machine { width:min(1080px,100vw,56.25dvh); }
+  main > #test-panel { display:none; }
+  #test-menu,#close-tests { display:block; }
+  #test-drawer { background:#162e31; color:#ecdfc3; text-align:left; }
+  #test-drawer #test-panel { width:100%; padding:0; max-height:none; }
+  #test-drawer .routes { display:grid; grid-template-columns:1fr; }
+  #test-drawer .route { display:grid; grid-template-columns:1fr auto; }
+  #test-drawer .route em { justify-self:end; }
+  #close-tests { background:none; border:1px solid #768478; border-radius:4px; font-size:20px; width:34px; height:34px; }
+}

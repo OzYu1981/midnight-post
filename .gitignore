@@ -1,0 +1,32 @@
+# Local publication package and editor files
+/release/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Original artwork kept in the workspace; the site uses the WebP exports.
+/design/sorting-hall.png
+/design/sorting-desk.png
+/design/sorting-circle.png
+/design/award-plaque.png
+/design/last-receipt.png
+
+# Local recordings, contact sheets and early animation studies
+/design/*-live.*
+/design/hardware-review.jpg
+/design/keyframes.jpg
+/design/dispatch-key-motion.webp
+/design/last-reel-chase.webp
+/design/symbol-win-comparison.webp
+/audio/*.mp3
+/audio/reel-spin-preview.wav
+
+# Source tools and standalone sound studies. The game loads its Ogg scores
+# and the WAV instruments under audio/midnight-desk/.
+/audio/render_*.py
+/audio/coin.wav
+/audio/crystal.wav
+/audio/press.wav
+/audio/receipt-seal.wav
+/audio/seal-lock.wav
+/wild-double.wav

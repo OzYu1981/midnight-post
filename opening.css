@@ -1,0 +1,44 @@
+/* The post office door uses the same brass, lacquer and enamel as the cabinet. */
+body:has(#opening[data-phase=loading]) .machine { visibility:hidden; }
+#opening { background:#0a191c; outline:none; color:#ffe8b8; }
+.opening-hall,.opening-hall > :is(#opening-scene,canvas) { position:absolute; inset:0; width:100%; height:100%; }
+#opening-scene { object-fit:fill; }
+.opening-hall { transform-origin:48% 45%; }
+#opening.lit .opening-hall { animation:hall-approach 1.8s cubic-bezier(.16,.69,.23,1) both; }
+@keyframes hall-approach { from { transform:scale(1.038); filter:brightness(.62); } to { transform:none; filter:brightness(1); } }
+.opening-brand { position:absolute; left:49.6%; top:57.2%; width:51.4%; translate:-50% -50%; opacity:0; }
+.opening-brand img { display:block; width:100%; filter:drop-shadow(0 .45cqw .32cqw #170e08); }
+#opening.lit .opening-brand { animation:hall-insignia .76s .73s cubic-bezier(.16,.75,.28,1) both; }
+.opening-brand::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  mask:url(design/midnight-post-insignia.webp) center/100% 100%;
+  background:linear-gradient(113deg,transparent 37%,#ffdf8640 45%,#fff4c9c7 50%,transparent 57%) 110% 0 /320% 100%; }
+#opening.lit .opening-brand::after { animation:hall-foil .78s 1.12s ease-out both; }
+@keyframes hall-insignia { 0% { opacity:0; transform:translateY(2.5cqw) scale(.92); } 68% { opacity:1; transform:translateY(-.2cqw) scale(1.025); } to { opacity:1; transform:none; } }
+@keyframes hall-foil { from { opacity:0; background-position:108% 0; } 20% { opacity:1; } to { opacity:0; background-position:-10% 0; } }
+.opening-port { position:absolute; top:67.3%; left:50%; translate:-50% -50%; width:44%; display:grid; justify-items:center; align-content:center; min-height:10cqw; }
+#load-indicator { width:76%; display:grid; justify-items:center; gap:1.3cqw; text-shadow:0 .3cqw .5cqw #0c1514; }
+#load-label { font:600 clamp(12px,2.8cqw,23px)/1.2 Georgia,"PMingLiU",serif; letter-spacing:.14em; }
+#load-progress { appearance:none; width:87%; height:.9cqw; min-height:4px; border:1px solid #a58549; border-radius:4px; overflow:hidden; background:#182827; color:#efc36f; }
+#load-progress::-webkit-progress-bar { background:#182827; }
+#load-progress::-webkit-progress-value { background:linear-gradient(90deg,#795731,#f9d892); }
+#load-progress::-moz-progress-bar { background:#e6bf78; }
+#enter-post { position:relative; min-height:max(44px,8.4cqw); min-width:72%; padding:.68cqw 2.5cqw;
+  border:.58cqw double #e4c48a; border-radius:1.35cqw;
+  background:linear-gradient(110deg,transparent 25%,#cf833c20 50%,transparent 75%),linear-gradient(#75382c,#512225 54%,#391e22);
+  box-shadow:0 .6cqw .9cqw #100b09bd,inset 0 0 0 .34cqw #38211b,inset 0 0 1.2cqw #d6a85c55;
+  color:#ffebbd; font:700 clamp(16px,3.85cqw,32px)/1.3 Georgia,"PMingLiU",serif; letter-spacing:.14em; text-indent:.14em; text-shadow:0 .24cqw .35cqw #230c09; }
+#enter-post::before,#enter-post::after { content:""; position:absolute; top:50%; width:.94cqw; height:.94cqw;
+  background:linear-gradient(140deg,#fff0bf,#956330); translate:-50% -50%; rotate:45deg; box-shadow:0 0 .38cqw #e5bb6c88; }
+#enter-post::before { left:7%; } #enter-post::after { left:93%; }
+#opening[data-phase=ready] #enter-post { animation:door-key-in .32s ease-out both; }
+#enter-post:focus-visible { outline:2px solid #ffe6af; outline-offset:3px; }
+#enter-post:hover { filter:brightness(1.12); } #enter-post:active { transform:scale(.97); }
+@keyframes door-key-in { from { opacity:0; transform:translateY(.9cqw); } }
+#opening[data-phase=entering] { pointer-events:auto; animation:door-exit .54s ease-in both; }
+#opening[data-phase=entering] #enter-post { opacity:1; filter:brightness(1.2); }
+@keyframes door-exit { 30% { filter:brightness(1.12); opacity:1; } to { opacity:0; transform:scale(1.025); } }
+@media(prefers-reduced-motion:reduce) {
+  #opening.lit .opening-hall,#opening.lit .opening-brand,#opening.lit .opening-brand::after,
+  #opening[data-phase=ready] #enter-post,#opening[data-phase=entering] { animation:none; }
+  #opening.lit .opening-brand { opacity:1; }
+}
